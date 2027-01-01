@@ -29,20 +29,27 @@ for (const step of [8, 4, 2, 1]) {
 if (calm) waiting.length = 1;
 for (let i = 0; i < 4; i++) loadNext(); // 4 downloads at the same time
 
-async function loadNext() {
+function loadNext() {
   if (waiting.length === 0) return;
   const i = waiting.shift();
   const picture = new Image();
-  picture.src = `${folder}/${String(i).padStart(2, "0")}.webp`;
-  try {
-    await picture.decode();
-    // On phones, keep the picture open in memory, so drawing it is instant
-    pictures[i] = phone ? await createImageBitmap(picture) : picture;
+  picture.onload = () => {
+    pictures[i] = phone ? keepReady(picture) : picture;
     play();
-  } catch (error) {
-    console.warn("Picture not loaded:", i);
-  }
-  loadNext();
+    loadNext();
+  };
+  picture.onerror = loadNext; // skip a picture that didn't arrive
+  picture.src = `${folder}/${String(i).padStart(2, "0")}.webp`;
+}
+
+// On phones, copy each picture to a small hidden canvas.
+// It stays open in memory, so drawing it is instant. Works on old iPhones too
+function keepReady(picture) {
+  const copy = document.createElement("canvas");
+  copy.width = picture.naturalWidth;
+  copy.height = picture.naturalHeight;
+  copy.getContext("2d").drawImage(picture, 0, 0);
+  return copy;
 }
 
 // Measure only when the screen size changes, not on every scroll
@@ -63,7 +70,7 @@ function play() {
 
 function next() {
   const target = Math.min(1, Math.max(0, scrollY / length));
-  shown += (target - shown) * 0.25; // follow the finger softly
+  shown += (target - shown) * (phone ? 0.4 : 0.25); // follow the finger softly
   if (calm || Math.abs(target - shown) < 0.001) shown = target;
 
   const picture = closest(Math.round(shown * (FRAMES - 1)));
