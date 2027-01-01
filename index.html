@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500&family=Aref+Ruqaa:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -30,15 +30,17 @@
     <canvas id="canvas" aria-hidden="true"></canvas>
     <div class="shade"></div>
 
-    <div class="scene on">
+    <div class="scene one on">
+      <!-- Phones play this video. Laptops use the canvas above -->
+      <video id="phone-film" muted playsinline loop preload="none" poster="frames-phone/00.webp" aria-hidden="true"></video>
       <h1><span lang="ar">وِش</span> Wesh</h1>
       <p data-ar="قهوة تركي وغرف هادية للمذاكرة، في القاهرة.">Turkish coffee and quiet study rooms, in Cairo.</p>
     </div>
-    <div class="scene">
+    <div class="scene two">
       <h2 data-ar="الوِش هو اللي فوق.">Wesh is the foam on top.</h2>
       <p data-ar="من غيره، القهوة لسه ما خلصتش.">Without it, an Egyptian will tell you the coffee isn't finished.</p>
     </div>
-    <div class="scene">
+    <div class="scene three">
       <h2 data-ar="من الكنكة، لفنجانك.">From the pot to your cup.</h2>
       <p data-ar="بتتعمل لما تطلبها، وبتوصلك على صينية نحاس.">Boiled when you order it, and brought to your table on brass.</p>
       <a class="button" href="#reserve" data-ar="احجز طاولة">Reserve a table</a>
@@ -143,6 +145,6 @@
   <a id="send" class="button" href="#" data-ar="ابعت على واتساب">Send on WhatsApp</a>
 </div>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

@@ -2,110 +2,110 @@ const $ = (selector) => document.querySelector(selector);
 const all = (selector) => document.querySelectorAll(selector);
 
 // ---------- 1. THE FILM ----------
-// The film is a list of pictures. Scrolling chooses which picture we see.
-// Phones get their own small pictures, so the film stays smooth.
-const FRAMES = 49;
-const canvas = $("#canvas");
-const pen = canvas.getContext("2d", { alpha: false });
-const film = $(".film");
-const stage = $(".stage");
-const scenes = all(".scene");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const phone = innerWidth / innerHeight < 0.62;
-const folder = phone ? "frames-phone" : "frames";
+const phone = matchMedia("(max-width: 899px)").matches;
 
-const pictures = []; // only pictures that are ready to draw
-let length = 1;      // how many pixels of scrolling the film takes
-let shown = 0;       // where the film is now, from 0 to 1
-let drawn = null;    // the last picture we drew
-let moving = false;
+if (phone) startPhoneFilm();
+else startLaptopFilm();
 
-// Load every 8th picture first, then fill the gaps.
-// The whole film works early, and then it gets smoother.
-const waiting = [];
-for (const step of [8, 4, 2, 1]) {
-  for (let i = 0; i < FRAMES; i += step) if (!waiting.includes(i)) waiting.push(i);
+// Phones: a normal video. The phone plays it with its own video chip, so it's smooth
+function startPhoneFilm() {
+  if (calm) return; // the first picture stays
+  const video = $("#phone-film");
+  video.muted = true;
+  video.src = "film-phone.mp4";
+
+  const play = () => video.play().catch(() => {});
+
+  // Play only while we can see it, to save battery
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) play();
+    else video.pause();
+  }).observe(video);
+
+  // In Low Power Mode, iPhones wait for the first touch
+  document.addEventListener("touchend", () => {
+    if (video.paused && scrollY < video.offsetHeight) play();
+  });
 }
-if (calm) waiting.length = 1;
-for (let i = 0; i < 4; i++) loadNext(); // 4 downloads at the same time
 
-function loadNext() {
-  if (waiting.length === 0) return;
-  const i = waiting.shift();
-  const picture = new Image();
-  picture.onload = () => {
-    pictures[i] = phone ? keepReady(picture) : picture;
+// Laptops: a list of pictures. Scrolling chooses which picture we see
+function startLaptopFilm() {
+  const FRAMES = 49;
+  const canvas = $("#canvas");
+  const pen = canvas.getContext("2d");
+  const film = $(".film");
+  const stage = $(".stage");
+  const scenes = all(".scene");
+
+  const pictures = []; // only pictures that are ready
+  let length = 1;      // how many pixels of scrolling the film takes
+  let shown = 0;       // where the film is now, from 0 to 1
+  let drawn = null;    // the last picture we drew
+  let moving = false;
+
+  for (let i = 0; i < (calm ? 1 : FRAMES); i++) {
+    const picture = new Image();
+    picture.onload = () => {
+      pictures[i] = picture;
+      play();
+    };
+    picture.src = `frames/${String(i).padStart(2, "0")}.webp`;
+  }
+
+  // Measure only when the window changes, not on every scroll
+  function measure() {
+    length = Math.max(1, film.offsetHeight - stage.offsetHeight);
+    canvas.width = stage.clientWidth;
+    canvas.height = stage.clientHeight;
+    drawn = null;
     play();
-    loadNext();
-  };
-  picture.onerror = loadNext; // skip a picture that didn't arrive
-  picture.src = `${folder}/${String(i).padStart(2, "0")}.webp`;
-}
-
-// On phones, copy each picture to a small hidden canvas.
-// It stays open in memory, so drawing it is instant. Works on old iPhones too
-function keepReady(picture) {
-  const copy = document.createElement("canvas");
-  copy.width = picture.naturalWidth;
-  copy.height = picture.naturalHeight;
-  copy.getContext("2d").drawImage(picture, 0, 0);
-  return copy;
-}
-
-// Measure only when the screen size changes, not on every scroll
-function measure() {
-  length = Math.max(1, film.offsetHeight - stage.offsetHeight);
-  const ratio = stage.clientWidth / stage.clientHeight;
-  canvas.height = phone ? 675 : stage.clientHeight;
-  canvas.width = Math.round(canvas.height * ratio);
-  drawn = null;
-  play();
-}
-
-function play() {
-  if (moving) return;
-  moving = true;
-  requestAnimationFrame(next);
-}
-
-function next() {
-  const target = Math.min(1, Math.max(0, scrollY / length));
-  shown += (target - shown) * (phone ? 0.4 : 0.25); // follow the finger softly
-  if (calm || Math.abs(target - shown) < 0.001) shown = target;
-
-  const picture = closest(Math.round(shown * (FRAMES - 1)));
-  if (picture && picture !== drawn) {
-    draw(picture);
-    drawn = picture;
   }
 
-  const scene = shown < 0.25 ? 0 : shown < 0.65 ? 1 : 2;
-  scenes.forEach((element, n) => element.classList.toggle("on", n === scene));
-
-  moving = shown !== target;
-  if (moving) requestAnimationFrame(next);
-}
-
-// The picture we want, or the nearest one that is ready
-function closest(i) {
-  for (let far = 0; far < FRAMES; far++) {
-    if (pictures[i - far]) return pictures[i - far];
-    if (pictures[i + far]) return pictures[i + far];
+  function play() {
+    if (moving) return;
+    moving = true;
+    requestAnimationFrame(next);
   }
-}
 
-// Fill the screen without stretching
-function draw(picture) {
-  const scale = Math.max(canvas.width / picture.width, canvas.height / picture.height);
-  const width = picture.width * scale;
-  const height = picture.height * scale;
-  const side = phone ? 0.5 : 0.66; // which part stays visible
-  pen.drawImage(picture, (canvas.width - width) * side, (canvas.height - height) / 2, width, height);
-}
+  function next() {
+    const target = Math.min(1, Math.max(0, scrollY / length));
+    shown += (target - shown) * 0.25; // follow the scroll softly
+    if (calm || Math.abs(target - shown) < 0.001) shown = target;
 
-addEventListener("scroll", play, { passive: true });
-addEventListener("resize", measure);
-measure();
+    const picture = closest(Math.round(shown * (FRAMES - 1)));
+    if (picture && picture !== drawn) {
+      draw(picture);
+      drawn = picture;
+    }
+
+    const scene = shown < 0.25 ? 0 : shown < 0.65 ? 1 : 2;
+    scenes.forEach((element, n) => element.classList.toggle("on", n === scene));
+
+    moving = shown !== target;
+    if (moving) requestAnimationFrame(next);
+  }
+
+  // The picture we want, or the nearest one that is ready
+  function closest(i) {
+    for (let far = 0; far < FRAMES; far++) {
+      if (pictures[i - far]) return pictures[i - far];
+      if (pictures[i + far]) return pictures[i + far];
+    }
+  }
+
+  // Fill the screen without stretching
+  function draw(picture) {
+    const scale = Math.max(canvas.width / picture.width, canvas.height / picture.height);
+    const width = picture.width * scale;
+    const height = picture.height * scale;
+    pen.drawImage(picture, (canvas.width - width) * 0.66, (canvas.height - height) / 2, width, height);
+  }
+
+  addEventListener("scroll", play, { passive: true });
+  addEventListener("resize", measure);
+  measure();
+}
 
 // ---------- 2. TWO LANGUAGES ----------
 let arabic = false;
