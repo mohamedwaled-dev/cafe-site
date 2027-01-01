@@ -212,7 +212,7 @@ footer {
   .bar nav { gap: 18px; font-size: 15px; }
   .logo { font-size: 24px; }
   .film { height: 360vh; }
-  .stage { height: 100svh; }
+  .stage { height: 100svh; background: #120b08 url("frames-phone/00.webp") center / cover; }
   .shade { background: linear-gradient(transparent 30%, rgba(6, 10, 28, 0.9) 68%, var(--night)); }
   .scene { bottom: 9vh; inset-inline-end: 5vw; }
   [lang="ar"] h2 { font-size: 34px; }
