@@ -181,7 +181,15 @@ for (const item of all(".item")) {
   item.append(button);
 
   // Show this drink in the big picture
-  const show = () => ($("#preview-image").src = item.querySelector("img").src);
+  const photo = item.querySelector("img").src;
+  const show = () => {
+    const preview = $("#preview-image");
+    if (preview.src === photo) return;
+    preview.src = photo;
+    preview.animate([{ opacity: 0.2 }, { opacity: 1 }], 350);
+  };
+  // On laptops, load the photos early so they change without waiting
+  if (!phone) addEventListener("load", () => (new Image().src = photo));
   item.addEventListener("pointerenter", show);
   item.addEventListener("focusin", show);
 }
