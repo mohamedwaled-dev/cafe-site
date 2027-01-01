@@ -1,74 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wesh | Study Café</title>
+  <title>Wesh وِش | Coffee and study rooms, Cairo</title>
+  <meta name="description" content="Turkish coffee with a proper wesh, and quiet rooms to study in Cairo.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500&family=Aref+Ruqaa:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Wesh وِش</h1>
-<p class="tagline">Turkish coffee with a proper wesh. Quiet tables to study.</p><a class="button" href="https://wa.me/?text=Hello%20Wesh,%20I%20want%20to%20book%20a%20study%20table">Book a study table</a>
-<ul class="features">
-  <li>Free fast Wi-Fi</li>
-  <li>Power outlet at every table</li>
-  <li>Quiet hours until 5 PM</li>
-  <li>Open until midnight</li>
-</ul>
-<h2>Hot Drinks</h2>
 
-<article class="item">
-  <h3>Turkish Coffee</h3>
-  <p>Finely ground coffee, slowly boiled, with a thick foam</p>
-  <p class="price">35 EGP</p>
-</article>
-<article class="item">
-  <h3>Cappuccino</h3>
-  <p>Espresso, steamed milk and a thick layer of foam</p>
-  <p class="price">50 EGP</p>
-</article>
-  <article class="item">
-  <h3>Latte</h3>
-  <p>Espresso with plenty of steamed milk and a thin layer of foam</p>
-  <p class="price">50 EGP</p>
-</article>
+<!-- data-ar="..." holds the Arabic text. script.js swaps it when you press the language button -->
 
-<h2>Iced Drinks</h2>
+<header class="bar">
+  <a class="logo" href="#top">Wesh <span lang="ar">وِش</span></a>
+  <nav>
+    <a href="#menu" data-ar="المنيو">Menu</a>
+    <a href="#reserve" data-ar="احجز">Reserve</a>
+    <button id="language" type="button" lang="ar">عربي</button>
+  </nav>
+</header>
 
-  <article class="item">
-    <h3>Tropical</h3>
-    <p>Kiwi, Mango, Pineapple, Blueberry, Passionfruit</p>
-    <p class="price">150 EGP</p>
-  </article>
-  <article class="item">
-  <h3>Blue Note</h3>
-  <p>Soda, blue curaçao syrup</p>
-  <p class="price">75 EGP</p>
-</article>
-  <article class="item">
-   <h3>Strawberry Milkshake</h3>
-   <p>Fresh strawberries, milk and vanilla ice cream</p>
-   <p class="price">100 EGP</p>
-</article>
-<article class="item">
-<h3>Banana Milkshake</h3>
-<p>Fresh banana, milk and vanilla ice cream</p>
- <p class="price">100 EGP</p>
-</article>
-<article class="item">
-<h3>Wesh Milkshake</h3>
-<p>Espresso, chocolate, milk and vanilla ice cream</p>
-<p class="price">120 EGP</p>
-</article>
-<article class="item">
-<h3>Note C</h3>
-<p>Fresh orange, kiwi, lemon and a little ginger</p>
-<p class="price">90 EGP</P>
-</article>
+<!-- 1. THE FILM: the camera moves when you scroll -->
+<section class="film" id="top">
+  <div class="stage">
+    <canvas id="canvas" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+
+    <div class="scene on">
+      <h1><span lang="ar">وِش</span> Wesh</h1>
+      <p data-ar="قهوة تركي وغرف هادية للمذاكرة، في القاهرة.">Turkish coffee and quiet study rooms, in Cairo.</p>
+    </div>
+    <div class="scene">
+      <h2 data-ar="الوِش هو اللي فوق.">Wesh is the foam on top.</h2>
+      <p data-ar="من غيره، القهوة لسه ما خلصتش.">Without it, an Egyptian will tell you the coffee isn't finished.</p>
+    </div>
+    <div class="scene">
+      <h2 data-ar="من الكنكة، لفنجانك.">From the pot to your cup.</h2>
+      <p data-ar="بتتعمل لما تطلبها، وبتوصلك على صينية نحاس.">Boiled when you order it, and brought to your table on brass.</p>
+      <a class="button" href="#reserve" data-ar="احجز طاولة">Reserve a table</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. MENU -->
+<section class="menu" id="menu">
+  <div class="preview" aria-hidden="true">
+    <img id="preview-image" src="images/turkish.webp" alt="" width="420" height="500">
+  </div>
+  <div class="lists">
+    <h2 data-ar="المنيو">The menu</h2>
+    <h3 data-ar="سخن">Hot</h3>
+    <div>
+      <article class="item" data-price="35">
+        <img src="images/turkish.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="قهوة تركي">Turkish Coffee</h4>
+        <p data-ar="بن مطحون ناعم، على نار هادية، ووِش تقيل">Finely ground, slowly boiled, thick foam</p>
+      </article>
+      <article class="item" data-price="50">
+        <img src="images/cappuccino.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="كابتشينو">Cappuccino</h4>
+        <p data-ar="إسبريسو ولبن مبخر وطبقة فوم تقيلة">Espresso, steamed milk, a thick layer of foam</p>
+      </article>
+      <article class="item" data-price="50">
+        <img src="images/latte.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="لاتيه">Latte</h4>
+        <p data-ar="إسبريسو ولبن مبخر كتير وفوم خفيف">Espresso, plenty of steamed milk, thin foam</p>
+      </article>
+    </div>
+    <h3 data-ar="بارد">Iced</h3>
+    <div>
+      <article class="item" data-price="150">
+        <img src="images/tropical.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="تروبيكال">Tropical</h4>
+        <p data-ar="كيوي ومانجو وأناناس وتوت أزرق وباشن فروت">Kiwi, mango, pineapple, blueberry, passionfruit</p>
+      </article>
+      <article class="item" data-price="75">
+        <img src="images/blue.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="بلو نوت">Blue Note</h4>
+        <p data-ar="صودا وشراب بلو كوراساو">Soda and blue curaçao syrup</p>
+      </article>
+      <article class="item" data-price="100">
+        <img src="images/straw.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="ميلك شيك فراولة">Strawberry Milkshake</h4>
+        <p data-ar="فراولة طازة ولبن وآيس كريم فانيليا">Fresh strawberries, milk, vanilla ice cream</p>
+      </article>
+      <article class="item" data-price="100">
+        <img src="images/banana.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="ميلك شيك موز">Banana Milkshake</h4>
+        <p data-ar="موز طازة ولبن وآيس كريم فانيليا">Fresh banana, milk, vanilla ice cream</p>
+      </article>
+      <article class="item" data-price="120">
+        <img src="images/wesh.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="ميلك شيك وِش">Wesh Milkshake</h4>
+        <p data-ar="إسبريسو وشوكولاتة ولبن وآيس كريم فانيليا">Espresso, chocolate, milk, vanilla ice cream</p>
+      </article>
+      <article class="item" data-price="90">
+        <img src="images/note.webp" alt="" width="420" height="500" loading="lazy">
+        <h4 data-ar="نوت سي">Note C</h4>
+        <p data-ar="برتقال طازة وكيوي وليمون وشوية جنزبيل">Fresh orange, kiwi, lemon, a little ginger</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. RESERVE -->
+<section class="reserve" id="reserve">
+  <div>
+    <h2 data-ar="طاولتك مستنياك.">Your table is waiting.</h2>
+    <p data-ar="هدوء تام من 9 الصبح لـ 5 العصر. بعد كده الكلام والموسيقى مسموحين لحد 12 بالليل.">Complete quiet from 9 AM to 5 PM. After that, conversation and music until midnight.</p>
+    <p data-ar="واي فاي سريع وفيشة كهربا عند كل كرسي.">Fast Wi-Fi and a power outlet at every seat.</p>
+    <p id="now"></p>
+  </div>
+
+  <form id="form">
+    <label><span data-ar="اليوم">Date</span> <input type="date" id="date" required></label>
+    <label><span data-ar="الساعة">Time</span> <input type="time" id="time" min="09:00" max="23:00" value="10:00" required></label>
+    <label><span data-ar="عدد الأفراد">Guests</span> <input type="number" id="guests" min="1" max="12" value="2" required></label>
+    <label><span data-ar="المكان">Room</span>
+      <select id="room">
+        <option data-ar="غرفة هادية">Silent room</option>
+        <option data-ar="جنب الشباك">By the window</option>
+        <option data-ar="طاولة جماعية">Group table</option>
+      </select>
+    </label>
+    <button class="button" type="submit" data-ar="ابعت الحجز على واتساب">Send request on WhatsApp</button>
+  </form>
+</section>
+
 <footer>
-  <p>Open daily, 9 AM to 12 AM</p>
-  <p>12 Study Street, Cairo</p>
-  <p>Demo website for a fictional café</p>
+  <p data-ar="12 شارع المذاكرة، القاهرة">12 Study Street, Cairo</p>
+  <p data-ar="موقع تجريبي لكافيه خيالي، تصميم محمد وليد">Demo website for a fictional café, by Mohamed Waled</p>
 </footer>
+
+<!-- 4. ORDER BAR: appears after the first drink -->
+<div class="order" id="order" hidden>
+  <p id="order-text" aria-live="polite"></p>
+  <button id="clear" type="button" data-ar="امسح">Clear</button>
+  <a id="send" class="button" href="#" data-ar="ابعت على واتساب">Send on WhatsApp</a>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
