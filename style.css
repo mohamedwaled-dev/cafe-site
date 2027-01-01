@@ -68,3 +68,9 @@ h2 {
   padding: 12px;
   text-align: center;
 }
+footer {
+  text-align: center;
+  border-top: 3px solid #4a2c1a;
+  margin-top: 40px;
+  padding-top: 16px;
+}
