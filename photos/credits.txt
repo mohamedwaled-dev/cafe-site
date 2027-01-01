@@ -1,11 +1,7 @@
-Photos from Unsplash (free to use)
+Photos from Unsplash (free to use), colors changed for Wesh
 turkish: Igor Sporynin
 cappuccino: Dani
-latte: Daniel
+latte: Luiz Carlos Santi
 mocha: Robert Euro Djojoseputro
-tropical: Diego Arenas de Rodrigo
-blue: Timur Garifov
-straw: César O'neill
-banana: Elena Leya
-wesh: Clarissa Carbungco
-note: Abhishek Hajare
+tropical, blue, note: Timur Garifov
+straw, banana, wesh: César O'neill
