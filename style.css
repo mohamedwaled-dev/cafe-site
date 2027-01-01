@@ -54,3 +54,17 @@ h2 {
 .button:hover {
   background-color: #8a5a00;
 }
+.features {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.features li {
+  border: 2px solid #4a2c1a;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
