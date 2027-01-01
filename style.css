@@ -219,10 +219,28 @@ footer {
 @media (max-width: 899px) {
   .bar nav { gap: 18px; font-size: 15px; }
   .logo { font-size: 24px; }
-  /* No scroll film on phones: three normal screens, the first one is a video */
+  /* The video stays on the screen while the three texts scroll over it */
   .film { height: auto; }
-  .stage { position: static; height: auto; overflow: visible; background: none; }
-  #canvas, .shade { display: none; }
+  .stage { position: static; height: auto; overflow: visible; background: none; display: grid; }
+  #canvas { display: none; }
+
+  /* The video is behind all three rows, so it can never cover the menu */
+  #phone-film, .shade {
+    display: block;
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+  }
+  .scene.one { grid-area: 1 / 1; }
+  .scene.two { grid-area: 2 / 1; }
+  .scene.three { grid-area: 3 / 1; }
+
+  /* A solid bar, so titles don't show behind the logo */
+  .bar { background: var(--night); padding-top: 12px; padding-bottom: 12px; }
 
   .scene {
     position: relative;
@@ -233,31 +251,10 @@ footer {
     justify-content: flex-end;
     align-items: flex-start;
     max-width: none;
-    min-height: 88vh;
-    padding: 0 5vw 9vh;
-    overflow: hidden;
-    opacity: 1;
-    visibility: visible;
-    background: center / cover no-repeat;
+    min-height: 120vh;
+    padding: 0 5vw 20vh;
   }
-  .scene.one { min-height: 100vh; min-height: 100svh; }
-  .scene.two { background-image: url("frames-phone/26.webp"); }
-  .scene.three { background-image: url("frames-phone/48.webp"); }
-
-  /* Dark shade between the picture and the text */
-  .scene::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(var(--night), transparent 20%, transparent 40%, rgba(6, 10, 28, 0.88) 70%, var(--night));
-  }
-  .scene > :not(video) { position: relative; z-index: 2; }
-
-  #phone-film { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scene.one { min-height: 100vh; }
   [lang="ar"] h2 { font-size: 34px; }
 
   .menu { display: block; padding: 72px 5vw; }

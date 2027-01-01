@@ -8,25 +8,69 @@ const phone = matchMedia("(max-width: 899px)").matches;
 if (phone) startPhoneFilm();
 else startLaptopFilm();
 
-// Phones: a normal video. The phone plays it with its own video chip, so it's smooth
+// Phones: one video. Each text has its own place in the film.
+// When you scroll to a text, the video plays until that place and stops.
 function startPhoneFilm() {
-  if (calm) return; // the first picture stays
   const video = $("#phone-film");
+  const scenes = [...all(".scene")];
+  const SPEED = 30;            // pictures in one second
+  const stops = [0, 72, 144];  // the picture where each text stops
+  const MIRROR = 308;          // after the film, the same film is saved backward
+
+  let goal = 0;      // the picture we want
+  let backward = false;
+  let watching = false;
+
   video.muted = true;
-  video.src = "film-phone.mp4";
+  video.preload = "auto";
+  video.src = "film-phone.mp4?v=5";
 
-  const play = () => video.play().catch(() => {});
+  // Which picture do we see now, from 0 to 144?
+  function picture() {
+    const n = video.currentTime * SPEED;
+    return n <= 144 ? n : Math.max(0, Math.min(144, MIRROR - n));
+  }
 
-  // Play only while we can see it, to save battery
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) play();
-    else video.pause();
-  }).observe(video);
+  function go(stop) {
+    goal = stop;
+    const now = picture();
+    if (Math.abs(goal - now) < 1.5) return;
 
-  // In Low Power Mode, iPhones wait for the first touch
-  document.addEventListener("touchend", () => {
-    if (video.paused && scrollY < video.offsetHeight) play();
-  });
+    // To go the other way, jump to the same picture in the other half
+    const needBackward = goal < now;
+    if (needBackward !== backward) {
+      backward = needBackward;
+      video.currentTime = (backward ? MIRROR - now : now) / SPEED;
+    }
+    video.play().then(watch).catch(() => {
+      // The phone doesn't allow playing yet: show the right picture at once
+      video.currentTime = (backward ? MIRROR - goal : goal) / SPEED;
+    });
+  }
+
+  // Stop the video when it arrives
+  function watch() {
+    if (watching) return;
+    watching = true;
+    requestAnimationFrame(check);
+  }
+  function check() {
+    const arrived = backward ? picture() <= goal : picture() >= goal;
+    if (arrived || video.paused) {
+      video.pause();
+      watching = false;
+    } else requestAnimationFrame(check);
+  }
+
+  // Runs only when a text comes to the middle of the screen, not on every scroll
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      scenes.forEach((scene) => scene.classList.toggle("on", scene === entry.target));
+      go(stops[scenes.indexOf(entry.target)]);
+    }
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  scenes.forEach((scene) => observer.observe(scene));
 }
 
 // Laptops: a list of pictures. Scrolling chooses which picture we see

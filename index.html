@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500&family=Aref+Ruqaa:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -28,11 +28,11 @@
 <section class="film" id="top">
   <div class="stage">
     <canvas id="canvas" aria-hidden="true"></canvas>
+    <!-- Phones use this video. Laptops use the canvas above -->
+    <video id="phone-film" muted playsinline preload="none" poster="frames-phone/00.webp" aria-hidden="true"></video>
     <div class="shade"></div>
 
     <div class="scene one on">
-      <!-- Phones play this video. Laptops use the canvas above -->
-      <video id="phone-film" muted playsinline loop preload="none" poster="frames-phone/00.webp" aria-hidden="true"></video>
       <h1><span lang="ar">وِش</span> Wesh</h1>
       <p data-ar="قهوة تركي وغرف هادية للمذاكرة، في القاهرة.">Turkish coffee and quiet study rooms, in Cairo.</p>
     </div>
@@ -145,6 +145,6 @@
   <a id="send" class="button" href="#" data-ar="ابعت على واتساب">Send on WhatsApp</a>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
