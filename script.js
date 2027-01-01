@@ -128,7 +128,7 @@ $("#form").addEventListener("submit", (event) => {
   event.preventDefault(); // stay on this page
   const [date, time, guests, room] = ["#date", "#time", "#guests", "#room"].map((id) => $(id).value);
   const message = arabic
-    ? `أهلا وِش، عايز أحجز ترابيزة.\nاليوم: ${date}\nالساعة: ${time}\nالأفراد: ${guests}\nالمكان: ${room}`
+    ? `أهلا وِش، عايز أحجز طاولة.\nاليوم: ${date}\nالساعة: ${time}\nالأفراد: ${guests}\nالمكان: ${room}`
     : `Hello Wesh, I want to reserve a table.\nDate: ${date}\nTime: ${time}\nGuests: ${guests}\nRoom: ${room}`;
   window.open(whatsapp(message), "_blank");
 });
