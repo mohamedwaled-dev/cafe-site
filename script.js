@@ -220,11 +220,14 @@ function showOrder() {
       message += `${count} × ${name}\n`;
     }
   }
+    if (drinks >= 3) total = Math.round(total * 0.9);
 
   $("#order").hidden = drinks === 0;
   $("#order-text").textContent = arabic
     ? `المشروبات: ${drinks}، الإجمالي: ${money(total)}`
     : `${drinks} ${drinks === 1 ? "drink" : "drinks"}, ${money(total)}`;
+	  if (drinks >= 3) $("#order-text").textContent += arabic ? " (خصم 10%)" : " (10% off)";
+    if (drinks >= 3) message += arabic ? "خصم 10%\n" : "10% discount\n";
   message += arabic ? `الإجمالي: ${money(total)}` : `Total: ${money(total)}`;
   $("#send").href = whatsapp(message);
 }
