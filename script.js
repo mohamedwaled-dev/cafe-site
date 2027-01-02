@@ -282,11 +282,22 @@ if (["0", "1", "2"].includes(room)) $("#room").selectedIndex = Number(room);
 $("#form").addEventListener("submit", (event) => {
   event.preventDefault(); // stay on this page
     const [name, date, time, guests, room] = ["#name", "#date", "#time", "#guests", "#room"].map((id) => $(id).value);
+  
+  // Stop a booking for a time that has already passed today
+  const now = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" });
+  if (date === today && time <= now) {
+    $("#time").setCustomValidity(arabic ? "الوقت ده عدّى. اختار وقت تاني." : "This time has passed. Please choose a later one.");
+    $("#time").reportValidity();
+    return;
+  }
   const message = arabic
     ? `أهلا وِش، عايز أحجز طاولة.\nالاسم: ${name}\nاليوم: ${date}\nالساعة: ${time}\nالأفراد: ${guests}\nالمكان: ${room}`
     : `Hello Wesh, I want to reserve a table.\nName: ${name}\nDate: ${date}\nTime: ${time}\nGuests: ${guests}\nRoom: ${room}`;
   window.open(whatsapp(message), "_blank");
 });
+
+// Remove the warning when the customer changes the date or the time
+for (const id of ["#date", "#time"]) $(id).addEventListener("input", () => $("#time").setCustomValidity(""));
 
 // ---------- 5. OPEN NOW? (Cairo time) ----------
 function showNow() {
