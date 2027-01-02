@@ -289,3 +289,8 @@ footer {
 .minus:hover { border-color: var(--brass); color: var(--brass); }
 .minus[hidden] { display: none; }
 @media (max-width: 899px) { .amount { flex-direction: column-reverse; } }
+
+/* Call and map links */
+.contact { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.contact a { padding: 8px 0; border-bottom: 1px solid var(--brass); }
+.contact a:hover { color: var(--brass); }
