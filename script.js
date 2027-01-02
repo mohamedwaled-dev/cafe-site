@@ -232,13 +232,14 @@ function showOrder() {
     const minus = item.querySelector(".minus");
     minus.hidden = count === 0;
     minus.setAttribute("aria-label", arabic ? `شيل واحد ${name}` : `Remove one ${name}`);
+
     if (count) {
       drinks += count;
       total += count * price;
       message += `${count} × ${name}\n`;
     }
   }
-      const offer = drinks >= 3;
+  const offer = drinks >= 3;
   const before = total; // the price before the discount
   if (offer) total = Math.round(before * 0.9);
 
@@ -256,6 +257,11 @@ function showOrder() {
   if (offer) message += arabic ? `قبل الخصم: ${money(before)}\nخصم 10%\n` : `Before: ${money(before)}\n10% discount\n`;
   message += arabic ? `الإجمالي: ${money(total)}` : `Total: ${money(total)}`;
   $("#send").href = whatsapp(message);
+
+  // Save the order in the browser
+  const saved = {};
+  for (const [item, count] of order) saved[item.querySelector("h4").dataset.en] = count;
+  localStorage.setItem("order", JSON.stringify(saved));
 }
 
 // For a real café, write its number after wa.me/
@@ -285,6 +291,13 @@ function showNow() {
     : hour < 17 ? ["Open now: quiet hours.", "فاتحين دلوقتي: ساعات الهدوء."]
     : ["Open now, until midnight.", "فاتحين دلوقتي لحد 12 بالليل."];
   $("#now").textContent = text[arabic ? 1 : 0];
+}
+
+// Bring back the order after a refresh
+const old = JSON.parse(localStorage.getItem("order") || "{}");
+for (const item of all(".item")) {
+  const count = old[item.querySelector("h4").dataset.en];
+  if (count) order.set(item, count);
 }
 
 showOrder();
