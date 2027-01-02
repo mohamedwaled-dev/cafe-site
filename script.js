@@ -275,6 +275,10 @@ const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" 
 $("#date").min = today;
 $("#date").value = today;
 
+// The About page sends the room in the address, like index.html?room=1
+const room = new URLSearchParams(location.search).get("room");
+if (["0", "1", "2"].includes(room)) $("#room").selectedIndex = Number(room);
+
 $("#form").addEventListener("submit", (event) => {
   event.preventDefault(); // stay on this page
     const [name, date, time, guests, room] = ["#name", "#date", "#time", "#guests", "#room"].map((id) => $(id).value);

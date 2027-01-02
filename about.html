@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500&family=Aref+Ruqaa:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -39,20 +39,50 @@
     <h2 data-ar="صباح هادي، وليل يجمع الحبايب">Quiet mornings, warm evenings</h2>
     <div class="times">
       <article>
-        <img src="photos/latte.webp?v=2" alt="" width="1200" height="1500" loading="lazy">
+        <img src="photos/morning.webp" alt="" width="1800" height="1206" loading="lazy">
         <h3 data-ar="من 9 الصبح لـ 5 العصر">9 AM to 5 PM</h3>
         <p data-ar="الهدوء بيسيب لك مساحة تذاكر وتشتغل براحتك.">The quiet gives you room to study and work at your own pace.</p>
       </article>
       <article>
-        <img src="photos/mocha.webp?v=2" alt="" width="1200" height="1500" loading="lazy">
+        <img src="photos/evening.webp" alt="" width="1800" height="1200" loading="lazy">
         <h3 data-ar="من 5 العصر لـ 12 بالليل">5 PM to midnight</h3>
         <p data-ar="وقت الراحة ولمّة الصحاب. ولو لسه وراك شغل، مكانك محفوظ.">Time to unwind with friends. And if you still have work to finish, there's a place for you.</p>
       </article>
     </div>
-    <p class="next">
-      <a class="button small" href="index.html#menu" data-ar="شوف المنيو">See the menu</a>
-      <a href="index.html#reserve" data-ar="احجز طاولة">Reserve a table</a>
-    </p>
+  </section>
+
+  <!-- 3. THE ROOMS. ?room=0, 1 or 2 chooses the room in the reservation form -->
+  <section class="rooms">
+    <h2 data-ar="اختار مكانك">Choose your spot</h2>
+
+    <article class="room">
+      <img src="photos/window.webp" alt="A man working on his laptop at a table by a large window" width="1800" height="1313" loading="lazy">
+      <div>
+        <h3 data-ar="جنب الشباك">By the window</h3>
+        <p data-ar="نور طبيعي، وفيشة كهربا جنبك.">Natural light, and a power outlet at your seat.</p>
+        <a href="index.html?room=1#reserve" data-ar="احجز جنب الشباك">Reserve a window seat</a>
+      </div>
+    </article>
+
+    <article class="room">
+      <img src="photos/silent.webp" alt="An empty table in front of a blue arched window" width="1800" height="1200" loading="lazy">
+      <div>
+        <h3 data-ar="الغرفة الهادية">The silent room</h3>
+        <p data-ar="للتركيز الكامل. الموبايل صامت، والكلام بره.">For deep focus. Phones on silent, conversations outside.</p>
+        <a href="index.html?room=0#reserve" data-ar="احجز الغرفة الهادية">Reserve the silent room</a>
+      </div>
+    </article>
+
+    <article class="room">
+      <img src="photos/group.webp" alt="Students working together at long tables" width="1800" height="1251" loading="lazy">
+      <div>
+        <h3 data-ar="الطاولة الجماعية">The group table</h3>
+        <p data-ar="مكان لجروب المذاكرة كله، لحد 12 فرد.">Space for your whole study group, up to 12 people.</p>
+        <a href="index.html?room=2#reserve" data-ar="احجز الطاولة الجماعية">Reserve the group table</a>
+      </div>
+    </article>
+
+    <p class="next"><a class="button small" href="index.html#menu" data-ar="شوف المنيو">See the menu</a></p>
   </section>
 
 </main>
@@ -82,6 +112,20 @@
     setLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
   });
   setLanguage(localStorage.getItem("language") || "en");
+
+  // Soft movement: each part appears when you scroll to it
+  const parts = document.querySelectorAll(".day h2, .times article, .rooms h2, .room");
+  const watcher = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("seen");
+      watcher.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+  for (const part of parts) {
+    part.classList.add("soft");
+    watcher.observe(part);
+  }
 </script>
 </body>
 </html>

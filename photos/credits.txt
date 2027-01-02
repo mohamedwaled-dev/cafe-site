@@ -5,3 +5,9 @@ latte: Luiz Carlos Santi
 mocha: Robert Euro Djojoseputro
 tropical, blue, note: Timur Garifov
 straw, banana, wesh: César O'neill
+
+morning: Oliver Guhr
+evening: Leohoho
+silent: Jayanth Muppaneni
+window: Kounotori
+group: Zoshua Colah
