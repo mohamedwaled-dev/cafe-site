@@ -288,8 +288,12 @@ footer {
 .minus { min-width: 48px; min-height: 44px; border: 1px solid var(--line); background: none; font-size: 22px; line-height: 1; }
 .minus:hover { border-color: var(--brass); color: var(--brass); }
 .minus[hidden] { display: none; }
-@media (max-width: 899px) { .amount { flex-direction: column-reverse; } }
-
+@media (max-width: 899px) {
+  /* One small control: the minus and the price share one box */
+  .amount { gap: 0; justify-content: flex-end; }
+  .minus { min-width: 34px; padding: 0; border-color: var(--brass); color: var(--brass); font-size: 18px; }
+  .minus:not([hidden]) + .add { min-width: 66px; padding: 10px 6px; }
+}
 /* Call and map links */
 .contact { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .contact a { padding: 8px 0; border-bottom: 1px solid var(--brass); }
