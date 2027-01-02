@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Wesh وِش</title>
+  <meta name="description" content="What wesh means, and what a day at our study café looks like.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500&family=Aref+Ruqaa:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="index.html">Wesh <span lang="ar">وِش</span></a>
+  <nav>
+    <a href="index.html#menu" data-ar="المنيو">Menu</a>
+    <a href="index.html#reserve" data-ar="احجز">Reserve</a>
+    <a href="about.html" aria-current="page" data-ar="عننا">About</a>
+    <button id="language" type="button" lang="ar">عربي</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. WHAT WESH MEANS -->
+  <section class="meaning">
+    <div>
+      <h1 data-ar="الطبقة الناعمة اللي بتزيّن الفنجان.">The soft layer that crowns the cup.</h1>
+      <p data-ar="ده الوِش. بيطلع أول ما القهوة تتصب، علامة صغيرة إنها اتعملت على مهلها، وبحب.">That's the wesh. It rises the moment the coffee is poured, a small sign that it was made slowly, and with love.</p>
+    </div>
+    <img src="photos/turkish.webp?v=2" alt="A cup of Turkish coffee on a red woven cloth" width="1200" height="1500">
+  </section>
+
+  <!-- 2. A DAY HERE -->
+  <section class="day">
+    <h2 data-ar="صباح هادي، وليل يجمع الحبايب">Quiet mornings, warm evenings</h2>
+    <div class="times">
+      <article>
+        <img src="photos/latte.webp?v=2" alt="" width="1200" height="1500" loading="lazy">
+        <h3 data-ar="من 9 الصبح لـ 5 العصر">9 AM to 5 PM</h3>
+        <p data-ar="الهدوء بيسيب لك مساحة تذاكر وتشتغل براحتك.">The quiet gives you room to study and work at your own pace.</p>
+      </article>
+      <article>
+        <img src="photos/mocha.webp?v=2" alt="" width="1200" height="1500" loading="lazy">
+        <h3 data-ar="من 5 العصر لـ 12 بالليل">5 PM to midnight</h3>
+        <p data-ar="وقت الراحة ولمّة الصحاب. ولو لسه وراك شغل، مكانك محفوظ.">Time to unwind with friends. And if you still have work to finish, there's a place for you.</p>
+      </article>
+    </div>
+    <p class="next">
+      <a class="button small" href="index.html#menu" data-ar="شوف المنيو">See the menu</a>
+      <a href="index.html#reserve" data-ar="احجز طاولة">Reserve a table</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p data-ar="12 شارع المذاكرة، القاهرة">12 Study Street, Cairo</p>
+  <p data-ar="موقع تجريبي لكافيه خيالي، تصميم محمد وليد">Demo website for a fictional café, by Mohamed Waled</p>
+</footer>
+
+<script>
+  // The language button for this page. It remembers the choice from the main page
+  const texts = document.querySelectorAll("[data-ar]");
+  const button = document.querySelector("#language");
+  for (const text of texts) text.dataset.en = text.textContent;
+
+  function setLanguage(language) {
+    const arabic = language === "ar";
+    document.documentElement.lang = language;
+    document.documentElement.dir = arabic ? "rtl" : "ltr";
+    for (const text of texts) text.textContent = arabic ? text.dataset.ar : text.dataset.en;
+    button.textContent = arabic ? "English" : "عربي";
+    button.lang = arabic ? "en" : "ar";
+    localStorage.setItem("language", language);
+  }
+
+  button.addEventListener("click", () => {
+    setLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
+  });
+  setLanguage(localStorage.getItem("language") || "en");
+</script>
+</body>
+</html>

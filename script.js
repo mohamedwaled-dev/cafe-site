@@ -157,6 +157,7 @@ for (const element of all("[data-ar]")) element.dataset.en = element.textContent
 
 $("#language").addEventListener("click", () => {
   arabic = !arabic;
+  localStorage.setItem("language", arabic ? "ar" : "en"); // the About page reads this
   document.documentElement.lang = arabic ? "ar" : "en";
   document.documentElement.dir = arabic ? "rtl" : "ltr";
   for (const element of all("[data-ar]")) element.textContent = arabic ? element.dataset.ar : element.dataset.en;
@@ -302,3 +303,6 @@ for (const item of all(".item")) {
 
 showOrder();
 showNow();
+
+// Open in the language the visitor chose last time
+if (localStorage.getItem("language") === "ar") $("#language").click();
