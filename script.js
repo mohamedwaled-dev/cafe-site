@@ -178,7 +178,22 @@ for (const item of all(".item")) {
     order.set(item, (order.get(item) || 0) + 1);
     showOrder();
   });
-  item.append(button);
+
+  // The minus button removes one drink
+  const minus = document.createElement("button");
+  minus.type = "button";
+  minus.className = "minus";
+  minus.textContent = "−";
+  minus.addEventListener("click", () => {
+    order.set(item, order.get(item) - 1);
+    showOrder();
+    if (order.get(item) === 0) button.focus();
+  });
+
+  const amount = document.createElement("div");
+  amount.className = "amount";
+  amount.append(minus, button);
+  item.append(amount);
 
   // Show this drink in the big picture
   const photo = item.querySelector("img").src;
@@ -214,20 +229,31 @@ function showOrder() {
     button.classList.toggle("chosen", count > 0);
     button.setAttribute("aria-label", arabic ? `أضف ${name}، ${money(price)}` : `Add ${name}, ${money(price)}`);
 
+    const minus = item.querySelector(".minus");
+    minus.hidden = count === 0;
+    minus.setAttribute("aria-label", arabic ? `شيل واحد ${name}` : `Remove one ${name}`);
     if (count) {
       drinks += count;
       total += count * price;
       message += `${count} × ${name}\n`;
     }
   }
-    if (drinks >= 3) total = Math.round(total * 0.9);
+      const offer = drinks >= 3;
+  const before = total; // the price before the discount
+  if (offer) total = Math.round(before * 0.9);
+
+  const label = arabic ? `المشروبات: ${drinks}` : `${drinks} ${drinks === 1 ? "drink" : "drinks"}`;
+  const more = 3 - drinks; // how many drinks until the discount
+  const hint = arabic
+    ? `زوّد ${more === 1 ? "مشروب" : "مشروبين"} كمان وخد خصم 10%`
+    : `Add ${more} more for 10% off`;
 
   $("#order").hidden = drinks === 0;
-  $("#order-text").textContent = arabic
-    ? `المشروبات: ${drinks}، الإجمالي: ${money(total)}`
-    : `${drinks} ${drinks === 1 ? "drink" : "drinks"}, ${money(total)}`;
-	  if (drinks >= 3) $("#order-text").textContent += arabic ? " (خصم 10%)" : " (10% off)";
-    if (drinks >= 3) message += arabic ? "خصم 10%\n" : "10% discount\n";
+  $("#order-text").innerHTML = offer
+    ? `${label} <span class="price"><del>${money(before)}</del> <strong>${money(total)}</strong></span> <small>${arabic ? "خصم 10%" : "10% off"}</small>`
+    : `${label} <span class="price"><strong>${money(total)}</strong></span> <small>${hint}</small>`;
+
+  if (offer) message += arabic ? `قبل الخصم: ${money(before)}\nخصم 10%\n` : `Before: ${money(before)}\n10% discount\n`;
   message += arabic ? `الإجمالي: ${money(total)}` : `Total: ${money(total)}`;
   $("#send").href = whatsapp(message);
 }
